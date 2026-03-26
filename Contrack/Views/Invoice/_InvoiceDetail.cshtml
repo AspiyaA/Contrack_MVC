@@ -1,0 +1,211 @@
+﻿@using Contrack
+@model Invoice
+@{
+    if (Model.Invoicemodel.InvoiceDetails.Count > 0)
+    {
+        <div class="card-table1 w-full">
+            <table class="table table-border" id="invoice_detail_table">
+                <thead>
+                    <tr>
+                        <th class="w-[30px] text-center">
+                            S.No
+                        </th>
+                        <th class="text-start min-w-[150px] w-item !text-gray-700">
+                            Item Name
+                        </th>
+                        @if (ViewBag.ReadOnly != true)
+                        {
+                            <th class="w-[100px] text-center !text-gray-700">
+                                UOM
+                            </th>
+                        }
+                        <th class="w-[150px] text-end !text-gray-700">
+                            Invoice Qty
+                        </th>
+
+                        <th class="w-[200px] text-end nowrap !text-gray-700">
+                            Invoice Amount
+                        </th>
+                        <th class="w-[200px] text-end nowrap !text-gray-700">
+                            Tax (%)
+                        </th>
+                        <th class="w-[200px] text-end nowrap !text-gray-700">
+                            Total Price
+                        </th>
+                        @if (ViewBag.ReadOnly != true)
+                        {
+                            <th class="w-[100px] text-center nowrap !text-gray-700">
+                                Action
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Invoicemodel.InvoiceDetails.Count; i++)
+                    {
+                        Model.Invoicemodel.InvoiceDetails[i].Qty = Model.Invoicemodel.InvoiceDetails[i].QuoteQty != 0 ? Model.Invoicemodel.InvoiceDetails[i].QuoteQty : Model.Invoicemodel.InvoiceDetails[i].Qty;
+                        Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount = Model.Invoicemodel.InvoiceDetails[i].QuoteAmount != 0 ? Model.Invoicemodel.InvoiceDetails[i].QuoteAmount : Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount;
+
+                        var qty = Model.Invoicemodel.InvoiceDetails[i].Qty;
+                        var amount = Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount;
+                        var tax = Model.Invoicemodel.InvoiceDetails[i].Tax;
+
+                        var subTotal = qty * amount;
+                        var taxAmount = subTotal * (tax / 100);
+                        var total = subTotal + taxAmount;
+
+                        <tr class="mainrow">
+
+                            <td class="text-center">
+                                @(i + 1)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].QuoteDetailID)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].InvoiceDetailID)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].InvoiceDetailUUID)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].Qty)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].InvoiceAmount)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].Tax)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].QuoteQty)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].QuoteAmount)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].UOM)
+                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceDetails[i].Remarks)
+                                <input type="hidden" value="@i" class="hdn_count" />
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrEmpty(Model.Invoicemodel.InvoiceDetails[i].Remarks))
+                                {
+                                    <div class="text-2sm text-gray-600">
+                                        Remarks :
+                                        <span class="text-gray-600 px-1">@Model.Invoicemodel.InvoiceDetails[i].Remarks</span>
+                                    </div>
+                                }
+                            </td>
+                            @if (ViewBag.ReadOnly != true)
+                            {
+                                <td class="text-center">
+                                    <span class="flex flex-col">
+                                        <span class="text-sm font-medium ellipsis-full text-gray-900">
+                                            @Model.Invoicemodel.InvoiceDetails[i].UOM
+                                        </span>
+                                    </span>
+                                </td>
+                            }
+                            <td class="text-end">
+                                @{
+                                    var invoiceqty = Model.Invoicemodel.InvoiceDetails[i].Qty;
+                                    var quoteqty = Model.Invoicemodel.InvoiceDetails[i].QuoteQty;
+                                }
+                                @if (ViewBag.ReadOnly != true)
+                                {
+                                    <input type="hidden" class="qty" value="@Model.Invoicemodel.InvoiceDetails[i].Qty" />
+                                    <div class="input-group w-full flex">
+                                        <label class="input">
+                                            @Html.TextBoxFor(m => m.Invoicemodel.InvoiceDetails[i].Qty, new { @class = "text-gray-800 focus-input text-right qty", @placeholder = "0", @style = "width:100%;" })
+                                        </label>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="flex flex-col">
+                                        <span class="text-md font-medium ellipsis-full text-gray-900">
+                                            @Model.Invoicemodel.InvoiceDetails[i].Qty.ToString("0.##")
+                                        </span>
+                                        <span class="text-2sm text-gray-700 font-normal">
+                                            @Model.Invoicemodel.InvoiceDetails[i].UOM
+                                        </span>
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @{
+                                    var invoiceamount = Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount;
+                                    var quoteamount = Model.Invoicemodel.InvoiceDetails[i].QuoteAmount;
+                                }
+                                @if (ViewBag.ReadOnly != true)
+                                {
+                                    <input type="hidden" class="invoiceamount" value="@Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount" />
+                                    <div class="input-group w-full flex">
+                                        <label class="input">
+                                            @Html.TextBoxFor(
+                                            m => m.Invoicemodel.InvoiceDetails[i].InvoiceAmount,
+                                            new
+                                            {
+                                               @class = "text-gray-800 focus-input text-right invoiceamount",
+                                               @style = "width:100%;",
+                                               Value = Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount
+                                            })
+                                        </label>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="flex flex-col">
+                                        <span class="text-md font-medium ellipsis-full text-gray-900">
+                                            @Display.DisplayCurrency(Model.Invoicemodel.InvoiceDetails[i].InvoiceAmount)
+                                        </span>
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (ViewBag.ReadOnly != true)
+                                {
+                                    <input type="hidden" class="tax" value="@Model.Invoicemodel.InvoiceDetails[i].Tax" />
+                                    <div class="input-group w-full flex">
+                                        <label class="input">
+                                            @Html.TextBoxFor(
+                                            m => m.Invoicemodel.InvoiceDetails[i].Tax,
+                                            new
+                                            {
+                                               @class = "text-gray-800 focus-input text-right invoicetax",
+                                               @style = "width:100%;",
+                                               Value = Model.Invoicemodel.InvoiceDetails[i].Tax
+                                            })
+                                        </label>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="flex flex-col">
+                                        <span class="text-md font-medium ellipsis-full text-gray-900">
+                                            @Display.DisplayCurrency(Model.Invoicemodel.InvoiceDetails[i].Tax)
+                                        </span>
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <span class="flex flex-col">
+                                    <span class="selllabel nowrap text-md text-gray-800 font-medium">
+                                        @Display.DisplayCurrency(total)
+                                    </span>
+                                    <span class="text-2sm font-normal ellipsis-full text-gray-700 line-tax"
+                                          style="@(tax>0?"opacity:1":"opacity:0.4")">
+                                        (Incl. Tax : @Display.DisplayCurrency(taxAmount))
+                                    </span>
+                                </span>
+                            </td>
+                            @if (ViewBag.ReadOnly != true)
+                            {
+                                <td class="text-center nowrap">
+                                    <a class="btn btn-sm btn-icon btn-clear btn-light" href="javascript:void(0);" onclick="OpenInvoiceLineItemModal('@Model.Invoicemodel.InvoiceDetails[i].InvoiceDetailUUID',this)"><i class="ki-filled ki-notepad-edit"></i></a> <span class="text-gray-300">|</span>
+                                    <a onclick="DeleteInvoiceItem('@Model.Invoicemodel.InvoiceDetails[i].InvoiceDetailUUID')" class="btn btn-sm btn-icon btn-clear btn-danger " href="javascript:void(0);"><i class="ki-filled ki-trash"></i></a>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+         <div class="empty-card noshadow">
+              <div class="inner">
+                  <i class="ki-filled ki-wallet text-primary text-5xl mb-5"></i>
+                  <h2 class="heading">No Invoice Items Found</h2>
+                  <span class="subheading">
+                      You don’t have any line items for this invoice
+                  </span>
+              </div>
+         </div>
+    }
+}

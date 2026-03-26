@@ -1,0 +1,342 @@
+﻿@using Contrack
+@model Invoice
+@{
+    ViewBag.Title = "Invoice";
+    ViewBag.MainManu = "Finance";
+    ViewBag.SubManu = "Invoice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/Invoice/invoice.css?v=1.0.2" rel="stylesheet" />
+<style>
+    .bottom-buffer {
+        padding-bottom: 50px;
+    }
+
+    .input:not(input) input {
+        color: var(--tw-gray-800);
+    }
+</style>
+@Html.Partial("_BookingHeader", Model.Booking.bookinguuid)
+@using (Html.BeginForm("CreateInvoice", "Invoice", FormMethod.Post, new { @id = "frmCreateInvoice" }))
+{
+    <div class="container-fluid nobottom">
+        <div class="invoice-section full-width flex flex-col">
+            <div class="invoice-info">
+                <div class="invoice-max-width">
+                    <div class="invoice-content">
+                        <div class="flex justify-between items-center pb-6">
+                            <div class="page-header-holder" style="padding-bottom:0">
+                                <span class="head">Create Invoice</span>
+                                <span class="subhead">
+                                    Create a new invoice.
+                                </span>
+                            </div>
+                        </div>
+                        <div class="left-section page-header-holder">
+                            <div id="cargo_placeholder">
+                                <div class="w-full flex flex-col bottom-buffer">
+                                    <main class="flex flex-col grow" id="content">
+                                        <div class="card cardoverride">
+                                            <div class="card-header px-5 flex">
+                                                <h3 class="card-title w-full flex justify-between items-center">
+                                                    <span class="py-1">
+                                                        <span>
+                                                            Invoice No:
+                                                        </span>
+                                                        @if (string.IsNullOrEmpty(Model.Invoicemodel.InvoiceUUID))
+                                                        {
+                                                            <span class="text-primary">
+                                                                New
+                                                            </span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-primary">
+                                                                @Model.Invoicemodel.InvoiceNo
+                                                            </span>
+                                                            <span>
+                                                                <span class="pi-margin-dot badge badge-dot size-2 bg-gray-500">
+                                                                </span> @Model.Invoicemodel.ClientName
+                                                            </span>
+                                                            <span>
+                                                                <span class="pi-margin-dot badge badge-dot size-2 bg-gray-500">
+                                                                </span>
+                                                                @Html.Raw(Model.Invoicemodel.StatusName)
+                                                            </span>
+                                                        }
+                                                    </span>
+                                                </h3>
+                                            </div>
+
+                                            <div class="card-body px-5 flex flex-col gap-5">
+                                                <h3 class="text-md font-medium text-gray-900">
+                                                    Invoice Information
+                                                </h3>
+                                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceID.EncryptedValue, new { @id = "hdn_InvoiceIDInc" })
+                                                @Html.HiddenFor(m => m.Invoicemodel.IsDirectInvoice)
+                                                @Html.HiddenFor(m => m.Invoicemodel.InvoiceUUID, new { @id = "hdn_InvoiceUuid" })
+                                                @Html.HiddenFor(m => m.Invoicemodel.QuoteId.EncryptedValue)
+                                                @Html.HiddenFor(m => m.Invoicemodel.QuoteUUIDID)
+                                                @Html.Hidden("approvalmodule", ApprovalModule.Invoice, new { id = "hdn_ApprovalModule" })
+                                                <div class="grid lg:grid-cols-5 gap-5">
+                                                    <div class="w-full">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Company <span class="text-danger">*</span>
+                                                            </label>
+                                                            @if (Model.Invoicemodel.AgencyDetailID.EncryptedValue == "" || Common.Decrypt(Model.Invoicemodel.AgencyDetailID.EncryptedValue) == 0)
+                                                            {
+                                                                @Html.DropDownListFor(m => m.Invoicemodel.AgencyDetailID.EncryptedValue, new SelectList(@ViewBag.AgenciesDropdown, "Value", "Text", "") { }, new { @id = "ddlAgencies", @placeholder = "Select Company", @class = "form-control select2", @datarequired = "yes", @datarequired_message = "Please select Company", @data_append_parent = "yes", @style = "width:100%;" })
+                                                            }
+                                                            else
+                                                            {
+                                                                @Html.HiddenFor(m => m.Invoicemodel.AgencyDetailID.EncryptedValue)
+                                                                @Html.DropDownListFor(m => m.Invoicemodel.AgencyDetailID.EncryptedValue, new SelectList(@ViewBag.AgenciesDropdown, "Value", "Text", "") { }, new { @id = "ddlAgencies", @placeholder = "Select Company", @class = "form-control select2", @datarequired = "yes", @datarequired_message = "Please select Company", @data_append_parent = "yes", @style = "width:100%;", @disabled = true })
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div class="w-full">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Client <span class="text-danger">*</span>
+                                                            </label>
+                                                            @Html.DropDownListFor(
+                                                                m => m.Invoicemodel.ClientDetailID.EncryptedValue,
+                                                                new SelectList(ViewBag.ClientDropdown, "Value", "Text", "") { },
+                                                                new
+                                                                {
+                                                                    @class = "form-control select2 reloadpricing",
+                                                                    @id = "ddlinvoiceclient",
+                                                                    @datarequired = "yes",
+                                                                    @datarequired_message = "Please choose Client",
+                                                                    @data_append_parent = "yes",
+                                                                    @style = "width:100%;",
+                                                                    @onchange = "loadBillToByClient(this);"
+                                                                })
+                                                        </div>
+                                                    </div>
+                                                    <div class="w-full">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Invoice Date <span class="text-danger">*</span>
+                                                            </label>
+
+                                                            <div class="input-group w-full">
+                                                                @Html.TextBoxFor(m => m.Invoicemodel.InvoiceDate.DBFormattedText,
+                                                                    new
+                                                                    {
+                                                                        @class = "datepicker-here input",
+                                                                        @placeholder = "dd/mm/yyyy",
+                                                                        @datavalidate = "yes",
+                                                                        @datarequired = "yes",
+                                                                        @data_trigger = "btnTarget1",
+                                                                        @data_append_parent = "yes",
+                                                                        @data_min_date_field = "txtexpirydate",
+                                                                        @datarequired_message = "Please select Quotation Date"
+                                                                    })
+                                                                <button type="button" id="btnTarget1" class="btn btn-icon btn-outline btn-icon-lg btn-light">
+                                                                    <i class="ki-filled ki-calendar-2"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="w-full">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Due Date <span class="text-danger">*</span>
+                                                            </label>
+
+                                                            <div class="input-group w-full">
+                                                                @Html.TextBoxFor(m => m.Invoicemodel.DueDate.DBFormattedText,
+                                                                    new
+                                                                    {
+                                                                        @id = "txtexpirydate",
+                                                                        @data_trigger = "btnTarget",
+                                                                        @class = "datepicker-here input",
+                                                                        @placeholder = "dd/mm/yyyy",
+                                                                        @datavalidate = "yes",
+                                                                        @datarequired = "yes",
+                                                                        @data_append_parent = "yes",
+                                                                        @datarequired_message = "Please select Expiry Date"
+                                                                    })
+                                                                <button type="button" id="btnTarget" class="btn btn-icon btn-outline btn-icon-lg btn-light">
+                                                                    <i class="ki-filled ki-calendar-2"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="w-full">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Currency
+                                                            </label>
+                                                            @Html.DropDownListFor(m => m.Invoicemodel.Currency, new SelectList(@ViewBag.CurrencyDropdown, "Value", "Text", "") { }, new { @id = "ddlCurrency", @placeholder = "Select Currency", @class = "form-control select2", @datarequired = "no", @datarequired_message = "Please select Currency", @data_append_parent = "yes", @style = "width:100%;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex row gap-4">
+                                                    <div class="flex-2">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Bill To
+                                                            </label>
+                                                            @Html.TextAreaFor(m => m.Invoicemodel.BillTo, new { @rows = "4", @class = "textarea", @placeholder = "Billing Address", @datarequired = "no", @datarequired_message = "", @id = "txt_BillTo" })
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-3">
+                                                        <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                            <label class="form-label flex items-center gap-1 max-w-56">
+                                                                Remarks
+                                                            </label>
+                                                            @Html.TextAreaFor(m => m.Invoicemodel.Remarks, new { @rows = "4", @class = "textarea", @placeholder = "Remarks", @datarequired = "no", @datarequired_message = "", @id = "txt_BillTo" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card cardoverride mt-4">
+                                            <div class="card-header py-2 px-5 flex justify-between items-center">
+                                                <div class="card-title">
+                                                    Invoice Line Items
+                                                </div>
+                                                <div class="flex gap-3 items-center">
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-outline btn-primary"
+                                                            onclick="OpenInvoiceLineItemModal('');">
+                                                        <i class="ki-filled ki-plus"></i>
+                                                        Add Line Item
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div id="section_invoice_details">
+                                                @Html.Partial("_InvoiceDetail", Model)
+                                            </div>
+                                        </div>
+                                    </main>
+                                    @if (!string.IsNullOrEmpty(Model.Invoicemodel.InvoiceUUID))
+                                    {
+                                        <div id="logsection">
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="position:relative;">
+        <div class="floating-action">
+            @{
+                var invoiceamount = Model.Invoicemodel.InvoiceDetails.Sum(x => x.Qty * x.InvoiceAmount);
+                var taxamount = Model.Invoicemodel.InvoiceDetails.Sum(x => (x.Qty * x.InvoiceAmount * x.Tax / 100));
+            }
+            <div class="card1">
+                <div class="card-body flex flex-row justify-between items-center py-2 lg:gap-2 gap-1">
+                    <div class="flex items-center justify-end gap-2.5">
+                        <div class="grid grid-cols-1 text-center1 content-between gap-1.5 border1 border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24 max-w-auto">
+                            <div class="flex flex-col gap-2">
+                                <span class="text-xs font-normal text-gray-700">
+                                    Sub Total Amount
+                                </span>
+                                <div class="text-2xl text-gray-900 font-semibold leading-none">
+                                    <span class="text-xl">@Model.Invoicemodel.Currency</span> @Display.DisplayCurrency(invoiceamount)
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="text-2xl">+</div>
+                        <div class="grid grid-cols-1 text-center1 content-between gap-1.5 border1 border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24 max-w-auto">
+                            <div class="flex flex-col gap-2">
+                                <span class="text-xs font-normal text-gray-700">
+                                    Tax Charges
+                                </span>
+                                <div class="text-2xl text-gray-900 font-semibold leading-none">
+                                    <span class="text-xl">@Model.Invoicemodel.Currency</span> @Display.DisplayCurrency(taxamount)
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="text-2xl">=</div>
+
+                        <div class="grid grid-cols-1  text-center1 content-between gap-1.5 border1 border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24 max-w-auto">
+                            <div class="flex flex-col gap-2">
+                                <span class="text-xs font-normal text-gray-700">
+                                    Total Amount
+                                </span>
+                                <div class="text-2xl text-primary font-semibold leading-none flex justify-between gap-3">
+                                    <span>
+                                        <span class="text-xl">@Model.Invoicemodel.Currency</span> @Display.DisplayCurrency(invoiceamount + taxamount)
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="flex justify-end gap-2.5">
+                        @if (!string.IsNullOrEmpty(Model.Invoicemodel.InvoiceUUID))
+                        {
+                            if (Model.Invoicemodel.Status.Value == InvoiceStatus.Approved)
+                            {
+                                <a target="_blank"
+                                   href="@Url.Action("PDFDownload", "Download",
+                                   new
+                                   {
+                                        refid = Model.Invoicemodel.InvoiceUUID,
+                                        type = "invoice",
+                                        code = Model.Invoicemodel.InvoiceNo,
+                                        Download = 1
+                                   })"
+                                   class="btn btn-dark original actionbutton">
+                                    <i class="ki-filled ki-add-files"></i>
+                                    Download Quote
+                                </a>
+                            }
+                            if (Model.Invoicemodel.Status.Value == InvoiceStatus.Draft || Model.Invoicemodel.Status.Value == InvoiceStatus.HOD_Rejected)
+                            {
+                                if (Common.RoleID == UserRols.Approver_HOD)
+                                {
+                                    <button class="btn btn-dark actionbutton" type="submit" name="saveaction" value="Approval">
+                                        <i class="ki-filled ki-check-circle"></i>
+                                        Approve
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-dark actionbutton" type="submit" name="saveaction" value="Approval">
+                                        <i class="ki-filled ki-check-circle"></i>
+                                        Send for Approval
+                                    </button>
+                                }
+
+                            }
+                        }
+                        @if (Model.Invoicemodel.Status.Value == InvoiceStatus.Draft || Model.Invoicemodel.Status.Value == InvoiceStatus.HOD_Rejected || string.IsNullOrEmpty(Model.Invoicemodel.InvoiceUUID))
+                        {
+                            <button class="btn btn-primary actionbutton" type="submit" name="saveaction" value="Save" id="btnSaveQuote">
+                                <i class="ki-filled ki-save-2"></i>
+                                Save Draft
+                            </button>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+}
+<div id="modalsection"></div>
+
+@section PageScripts {
+    <script src="~/js/customer.js"></script>
+    <script src="~/js/Invoice/invoice.js?v=1.0.0"></script>
+    <script src="~/js/Approval/approval.js"></script>
+}

@@ -1,0 +1,723 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{ADEE404A-93C1-41B7-B6DC-0707BF9E59C7}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Contrack</RootNamespace>
+    <AssemblyName>Contrack</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44318</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.4.3\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.3\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.10, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.9.0.10\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.2.1.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.2.1.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.2.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql, Version=8.0.3.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Npgsql.8.0.3\lib\netstandard2.0\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.Core, Version=2.7.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.5\lib\net472\NPOI.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.7.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.5\lib\net472\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.7.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.5\lib\net472\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.7.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.5\lib\net472\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Select.Pdf, Version=25.2.0.0, Culture=neutral, PublicKeyToken=e0ae9f6e27a97018, processorArchitecture=MSIL">
+      <HintPath>..\packages\Select.Pdf.NetCore.25.2.0\lib\net472\Select.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.0\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=9.0.0.10, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.9.0.10\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Text.Encodings.Web, Version=9.0.0.10, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.9.0.10\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=9.0.0.10, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.9.0.10\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="css\Booking\allocation.css" />
+    <Content Include="css\Booking\booking.css" />
+    <Content Include="css\commonstyles.css" />
+    <Content Include="css\Container\container-list.css" />
+    <Content Include="css\Container\container-list_old.css" />
+    <Content Include="css\Container\container.css" />
+    <Content Include="css\Container\containerBooking.css" />
+    <Content Include="css\Container\containermodel.css" />
+    <Content Include="css\Container\containertype.css" />
+    <Content Include="css\Download\New2quote.css" />
+    <Content Include="css\Download\newquote.css" />
+    <Content Include="css\Download\po.css" />
+    <Content Include="css\Download\quote.css" />
+    <Content Include="css\Download\quote_2.css" />
+    <Content Include="css\location\location.css" />
+    <Content Include="css\login.css" />
+    <Content Include="css\master.css" />
+    <Content Include="css\site-contract.css" />
+    <Content Include="css\site1.css" />
+    <Content Include="css\Voyage\voyage.css" />
+    <Content Include="Global.asax" />
+    <Content Include="js\ContainerBooking\booking-container.js" />
+    <Content Include="js\ContainerBooking\Booking.js" />
+    <Content Include="js\ContainerBooking\QuotationList.js" />
+    <Content Include="js\ContainerBooking\container-booking.js" />
+    <Content Include="js\containermodel.js" />
+    <Content Include="js\customer.js" />
+    <Content Include="js\customizecolumn.js" />
+    <Content Include="js\email.js" />
+    <Content Include="js\flag.js" />
+    <Content Include="js\formvalidator.js" />
+    <Content Include="js\Listing\quotecomparisonlist.js" />
+    <Content Include="js\location\location.js" />
+    <Content Include="js\Logs\email-logs-details.js" />
+    <Content Include="js\Logs\email-logs.js" />
+    <Content Include="js\Masters\agency.js" />
+    <Content Include="js\Masters\clientcontact.js" />
+    <Content Include="js\Masters\clients.js" />
+    <Content Include="js\Masters\container.js" />
+    <Content Include="js\Masters\ContainerModel.js" />
+    <Content Include="js\Masters\ContainerModelTable.js" />
+    <Content Include="js\Masters\job-type-details.js" />
+    <Content Include="js\Masters\job-types.js" />
+    <Content Include="js\Masters\myprofile.js" />
+    <Content Include="js\Masters\smtp-config.js" />
+    <Content Include="js\Masters\terms-and-conditions.js" />
+    <Content Include="js\Masters\uom.js" />
+    <Content Include="js\Masters\users.js" />
+    <Content Include="js\Masters\vendorcontact.js" />
+    <Content Include="js\Masters\vendors.js" />
+    <Content Include="js\Masters\vessel.js" />
+    <Content Include="js\Masters\vesselcontacts.js" />
+    <Content Include="js\port.js" />
+    <Content Include="js\PO\po.js" />
+    <Content Include="js\PO\polist.js" />
+    <Content Include="js\Pricing\pricing.js" />
+    <Content Include="js\Pricing\pricingcustomer.js" />
+    <Content Include="js\Purchase\purchase-order-list.js" />
+    <Content Include="js\Purchase\purchaseintent.js" />
+    <Content Include="js\Purchase\purchaseintentlist - Copy.js" />
+    <Content Include="js\Purchase\purchaseintentlist.js" />
+    <Content Include="js\Purchase\quote-compare-list.js" />
+    <Content Include="js\Purchase\quotecompare.js" />
+    <Content Include="js\Purchase\rfq.js" />
+    <Content Include="js\Quotation\quote.js" />
+    <Content Include="js\Role\role.js" />
+    <Content Include="js\site.js" />
+    <Content Include="js\Tracking\tracking-list.js" />
+    <Content Include="js\Tracking\tracking.js" />
+    <Content Include="js\VendorInvoice\batch.js" />
+    <Content Include="js\VendorInvoice\batchlist.js" />
+    <Content Include="js\VendorInvoice\vendor-invoice-list.js" />
+    <Content Include="js\VendorInvoice\vendorinvoice.js" />
+    <Content Include="js\voyagedetails.js" />
+    <Content Include="js\voyage.js" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\Container\ContainerController.cs" />
+    <Compile Include="Controllers\Container\ContainerModelController.cs" />
+    <Compile Include="Controllers\Container\ContainersListController.cs" />
+    <Compile Include="Controllers\Container\ContainerTypeController.cs" />
+    <Compile Include="Controllers\Container\TrackingController.cs" />
+    <Compile Include="Controllers\CRM\BookingBaseController.cs" />
+    <Compile Include="Controllers\CRM\BookingController.cs" />
+    <Compile Include="Controllers\CRM\PricingController.cs" />
+    <Compile Include="Controllers\CRM\ReserveController.cs" />
+    <Compile Include="Controllers\CustomizeColumn\CustomizeColumnController.cs" />
+    <Compile Include="Controllers\DataTable\TableDisplayBaseController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\DownloadController.cs" />
+    <Compile Include="Controllers\JobTypeController.cs" />
+    <Compile Include="Controllers\LocationController.cs" />
+    <Compile Include="Controllers\Master\AgencyController.cs" />
+    <Compile Include="Controllers\Master\ClientController.cs" />
+    <Compile Include="Controllers\Master\SmtpConfigController.cs" />
+    <Compile Include="Controllers\Master\UoMController.cs" />
+    <Compile Include="Controllers\Master\VendorController.cs" />
+    <Compile Include="Controllers\Master\VesselController.cs" />
+    <Compile Include="Controllers\NavigationController.cs" />
+    <Compile Include="Controllers\DataTable\TableDisplayController.cs" />
+    <Compile Include="Controllers\Master\UserController.cs" />
+    <Compile Include="Controllers\Voyage\VoyageController.cs" />
+    <Compile Include="Core\Common\App.cs" />
+    <Compile Include="Core\Common\Cloner.cs" />
+    <Compile Include="Core\Common\Codes.cs" />
+    <Compile Include="Core\Common\Common.cs" />
+    <Compile Include="Core\Common\CookieManager.cs" />
+    <Compile Include="Core\Common\CreationInfo.cs" />
+    <Compile Include="Core\Common\CustomException.cs" />
+    <Compile Include="Core\Common\Excel.cs" />
+    <Compile Include="Core\Common\FormattedValue.cs" />
+    <Compile Include="Core\Common\Defaults.cs" />
+    <Compile Include="Core\Common\Display.cs" />
+    <Compile Include="Core\Common\IconDTO.cs" />
+    <Compile Include="Core\Common\IDReferences.cs" />
+    <Compile Include="Core\Common\LogConvertor.cs" />
+    <Compile Include="Core\Common\PageSessionManager.cs" />
+    <Compile Include="Core\Common\SendApproval.cs" />
+    <Compile Include="Core\Common\Startup.cs" />
+    <Compile Include="Core\Common\Status.cs" />
+    <Compile Include="Core\DTO\Chat\ChatDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\BookedContainerDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\BookingAllocationAcquireDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\CabotageDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ContainerAdditionalServicesDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ContainerAllocationDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ContainerBookingDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ContainerBookingListDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ContainerBookingSummaryDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ContainerSelectionDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Booking\ShuntingServiceDTO.cs" />
+    <Compile Include="Core\DTO\CRM\Pricing\PricingDTO.cs" />
+    <Compile Include="Core\DTO\CustomizeColumn\CustomizeColumnDTO.cs" />
+    <Compile Include="Core\DTO\DocumentDTO.cs" />
+    <Compile Include="Core\Common\Dropdowns.cs" />
+    <Compile Include="Core\Common\Encryption.cs" />
+    <Compile Include="Core\Common\Enums.cs" />
+    <Compile Include="Core\Common\MasterMenus.cs" />
+    <Compile Include="Core\Common\NavigationStackManager.cs" />
+    <Compile Include="Core\Common\SessionManager.cs" />
+    <Compile Include="Core\Common\Tooltip.cs" />
+    <Compile Include="Core\DTO\Email\EmailDTO.cs" />
+    <Compile Include="Core\DTO\Invoice\InvoiceDetailsDTO.cs" />
+    <Compile Include="Core\DTO\Invoice\InvoiceDTO.cs" />
+    <Compile Include="Core\DTO\Invoice\InvoiceListDTO.cs" />
+    <Compile Include="Core\DTO\Login\LoginDTO.cs" />
+    <Compile Include="Core\DTO\Login\UpdatePasswordDTO.cs" />
+    <Compile Include="Core\DTO\Masters\AddressDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Agency\AgencyDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Client\ClientContact.cs" />
+    <Compile Include="Core\DTO\Masters\Client\ClientDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Container\ContainerDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Container\ContainerListDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Container\ContainerModelDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Container\ContainerSizeDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Container\ContainerTypeDTO.cs" />
+    <Compile Include="Core\DTO\Masters\CustomBankInfo.cs" />
+    <Compile Include="Core\DTO\Masters\HubDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Icon.cs" />
+    <Compile Include="Core\DTO\Masters\JobTypeDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Location\LocationDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Location\LocationTypeDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Location\PortGroupDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Moves\MovesDTO.cs" />
+    <Compile Include="Core\DTO\Masters\PortDTO.cs" />
+    <Compile Include="Core\DTO\Masters\SmtpConfig\SmtpConfigDTO.cs" />
+    <Compile Include="Core\DTO\Masters\TermsandConditions\TermsandConditionsDTO.cs" />
+    <Compile Include="Core\DTO\Masters\UoM\UoMDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Vendor\VendorContact.cs" />
+    <Compile Include="Core\DTO\Masters\Vendor\VendorDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Vessel\VesselAssignmentDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Vessel\VesselContactDTO.cs" />
+    <Compile Include="Core\DTO\Masters\Vessel\VesselDTO.cs" />
+    <Compile Include="Core\DTO\PurchaseIntentDTO.cs" />
+    <Compile Include="Core\DTO\PurchaseOrder\PurchaseOrderDTO.cs" />
+    <Compile Include="Core\DTO\PurchaseOrder\PurchaseOrderListDTO.cs" />
+    <Compile Include="Core\DTO\Tracking\ContainerBookingSelectionDTO.cs" />
+    <Compile Include="Core\DTO\Tracking\TrackingDetailsDTO.cs" />
+    <Compile Include="Core\DTO\Tracking\TrackingDTO.cs" />
+    <Compile Include="Core\DTO\User\UserDTO.cs" />
+    <Compile Include="Core\DTO\VendorInvoice\VendorInvoiceDTO.cs" />
+    <Compile Include="Core\DTO\Voyage\VoyageDTO.cs" />
+    <Compile Include="Core\Repository\Chat\ChatRepository.cs" />
+    <Compile Include="Core\Repository\Chat\IChatRepository.cs" />
+    <Compile Include="Core\Repository\CRM\Booking\BookingRepository.cs" />
+    <Compile Include="Core\Repository\CRM\Booking\IBookingRepository.cs" />
+    <Compile Include="Core\Repository\CRM\Pricing\IPricingRepository.cs" />
+    <Compile Include="Core\Repository\CRM\Pricing\PricingRepository.cs" />
+    <Compile Include="Core\Repository\CustomizeColumn\CustomizeColumnRepository.cs" />
+    <Compile Include="Core\Repository\CustomizeColumn\ICustomizeColumnRepository.cs" />
+    <Compile Include="Core\Repository\Email\EmailRepository.cs" />
+    <Compile Include="Core\Repository\Email\IEmailRepository.cs" />
+    <Compile Include="Core\Repository\Invoice\IInvoiceRepository.cs" />
+    <Compile Include="Core\Repository\Invoice\InvoiceRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Common\CommonRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Common\ICommonRepository.cs" />
+    <Compile Include="Core\Repository\Masters\ContainerModel\ContainerModelRepository.cs" />
+    <Compile Include="Core\Repository\Masters\ContainerModel\IContainerModelRepository.cs" />
+    <Compile Include="Core\Repository\Masters\ContainerSize\ContainerSizeRepository.cs" />
+    <Compile Include="Core\Repository\Masters\ContainerSize\IContainerSizeRepository.cs" />
+    <Compile Include="Core\Repository\Masters\ContainerType\ContainerTypeRepository.cs" />
+    <Compile Include="Core\Repository\Masters\ContainerType\IContainerTypeRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Container\ContainerRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Container\IContainerRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Location\ILocationRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Location\LocationRepository.cs" />
+    <Compile Include="Core\Repository\Masters\SmtpConfig\ISmtpConfigRepository.cs" />
+    <Compile Include="Core\Repository\Masters\SmtpConfig\SmtpConfigRepository.cs" />
+    <Compile Include="Core\Repository\PurchaseOrder\IPurchaseOrderRepository.cs" />
+    <Compile Include="Core\Repository\PurchaseOrder\PurchaseOrderRepository.cs" />
+    <Compile Include="Core\Repository\Tracking\ITrackingRepository.cs" />
+    <Compile Include="Core\Repository\Tracking\TrackingRepository.cs" />
+    <Compile Include="Core\Repository\VendorInvoice\IVendorInvoiceRepository.cs" />
+    <Compile Include="Core\Repository\VendorInvoice\VendorInvoiceRepository.cs" />
+    <Compile Include="Core\Repository\Voyage\IVoyageRepository.cs" />
+    <Compile Include="Core\Repository\Voyage\VoyageRepository.cs" />
+    <Compile Include="Core\Services\Chat\ChatService.cs" />
+    <Compile Include="Core\Services\Chat\IChatService.cs" />
+    <Compile Include="Core\Services\Common\CommonService.cs" />
+    <Compile Include="Core\Services\Common\ICommonService.cs" />
+    <Compile Include="Core\Services\CRM\Booking\BookingService.cs" />
+    <Compile Include="Core\Services\CRM\Booking\IBookingService.cs" />
+    <Compile Include="Core\Services\CRM\Pricing\IPricingService.cs" />
+    <Compile Include="Core\Services\CRM\Pricing\PricingService.cs" />
+    <Compile Include="Core\Services\CustomizeColumn\CustomizeColumnService.cs" />
+    <Compile Include="Core\Services\CustomizeColumn\ICustomizeColumnService.cs" />
+    <Compile Include="Core\Services\Email\EmailService.cs" />
+    <Compile Include="Core\Services\Email\IEmailService.cs" />
+    <Compile Include="Core\Services\Invoice\IInvoiceService.cs" />
+    <Compile Include="Core\Services\Invoice\InvoiceService.cs" />
+    <Compile Include="Core\Services\Masters\ContainerModel\ContainerModelService.cs" />
+    <Compile Include="Core\Services\Masters\ContainerModel\IContainerModelService.cs" />
+    <Compile Include="Core\Services\Masters\ContainerType\ContainerTypeService.cs" />
+    <Compile Include="Core\Services\Masters\ContainerType\IContainerTypeService.cs" />
+    <Compile Include="Core\Services\Masters\Container\ContainerService.cs" />
+    <Compile Include="Core\Services\Masters\Container\IContainerService.cs" />
+    <Compile Include="Core\Services\Masters\Location\ILocationService.cs" />
+    <Compile Include="Core\Services\Masters\Location\LocationService.cs" />
+    <Compile Include="Core\Services\Masters\SmtpConfig\ISmtpConfigService.cs" />
+    <Compile Include="Core\Services\Masters\SmtpConfig\SmtpConfigService.cs" />
+    <Compile Include="Core\Services\PurchaseOrder\IPurchaseOrderService.cs" />
+    <Compile Include="Core\Services\PurchaseOrder\PurchaseOrderService.cs" />
+    <Compile Include="Core\Services\Tracking\ITrackingService.cs" />
+    <Compile Include="Core\Services\Tracking\TrackingService.cs" />
+    <Compile Include="Core\Services\Voyage\IVoyageService.cs" />
+    <Compile Include="Core\Services\Voyage\VoyageService.cs" />
+    <Compile Include="Core\SignalR\ContainerHub.cs" />
+    <Compile Include="Models\Booking\BookedContainer.cs" />
+    <Compile Include="Models\Booking\BookingCustomerInfo.cs" />
+    <Compile Include="Models\Booking\Cabotage.cs" />
+    <Compile Include="Models\Booking\QuotationList.cs" />
+    <Compile Include="Models\Booking\BookingList.cs" />
+    <Compile Include="Models\Booking\QuotationListFilter.cs" />
+    <Compile Include="Models\Booking\BookingListFilter.cs" />
+    <Compile Include="Models\Booking\BookingQuotationInfo.cs" />
+    <Compile Include="Models\Booking\BookingStepCount.cs" />
+    <Compile Include="Models\Booking\ContainerAllocate.cs" />
+    <Compile Include="Models\Booking\ContainerAllocation.cs" />
+    <Compile Include="Models\Booking\ContainerSelection.cs" />
+    <Compile Include="Models\Booking\QuotationPricing.cs" />
+    <Compile Include="Models\Booking\QuotationWrapper.cs" />
+    <Compile Include="Models\Common\Html2PDFConvertor.cs" />
+    <Compile Include="Models\CustomizeColumn\CustomizeColumn.cs" />
+    <Compile Include="Models\ExcelDownload\TrackingDownload.cs" />
+    <Compile Include="Models\Invoice\Invoice.cs" />
+    <Compile Include="Models\Invoice\InvoiceList.cs" />
+    <Compile Include="Models\Invoice\InvoiceListFilter.cs" />
+    <Compile Include="Models\Master\Container\ContainerModal.cs" />
+    <Compile Include="Models\Master\Container\ContainerFilter.cs" />
+    <Compile Include="Models\Master\ContainerModel.cs" />
+    <Compile Include="Models\Master\ContainerModelFilter.cs" />
+    <Compile Include="Models\Master\Location.cs" />
+    <Compile Include="Models\Master\LocationListFilter.cs" />
+    <Compile Include="Models\Master\LocationListViewModel.cs" />
+    <Compile Include="Models\Master\Moves.cs" />
+    <Compile Include="Models\Master\SmtpConfig.cs" />
+    <Compile Include="Models\Master\UserFilter.cs" />
+    <Compile Include="Core\Repository\Document\DocumentRepository.cs" />
+    <Compile Include="Core\Repository\Document\IDocumentRepository.cs" />
+    <Compile Include="Core\Repository\Login\LoginRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Agency\AgencyRepository.cs" />
+    <Compile Include="Core\Repository\Login\ILoginRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Agency\IAgencyRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Client\ClientRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Client\IClientRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Hub\IHubRepository.cs" />
+    <Compile Include="Core\Repository\Masters\JobType\IJobTypeRepository.cs" />
+    <Compile Include="Core\Repository\Masters\JobType\JobTypeRepository.cs" />
+    <Compile Include="Core\Repository\Masters\TermsandConditions\ITermsandConditionsRepository.cs" />
+    <Compile Include="Core\Repository\Masters\TermsandConditions\TermsandConditionsRepository.cs" />
+    <Compile Include="Core\Repository\Masters\UOM\IUoMRepository.cs" />
+    <Compile Include="Core\Repository\Masters\UOM\UoMRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Vendor\IVendorRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Vendor\VendorRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Vessel\IVesselRepository.cs" />
+    <Compile Include="Core\Repository\Masters\Vessel\VesselRepository.cs" />
+    <Compile Include="Core\Services\Login\LoginService.cs" />
+    <Compile Include="Core\Repository\Masters\Hub\HubRepository.cs" />
+    <Compile Include="Core\Services\Masters\Agency\AgencyService.cs" />
+    <Compile Include="Core\Services\Masters\Agency\IAgencyService.cs" />
+    <Compile Include="Core\Services\Masters\Client\ClientService.cs" />
+    <Compile Include="Core\Services\Masters\Client\IClientService.cs" />
+    <Compile Include="Core\Services\Masters\Hub\HubService.cs" />
+    <Compile Include="Core\Services\Login\ILoginService.cs" />
+    <Compile Include="Core\Services\Masters\Hub\IHubService.cs" />
+    <Compile Include="Core\Services\Masters\JobType\IJobTypeService.cs" />
+    <Compile Include="Core\Services\Masters\JobType\JobTypeService.cs" />
+    <Compile Include="Core\Services\Masters\TermsandConditions\ITermsandConditionsService.cs" />
+    <Compile Include="Core\Services\Masters\TermsandConditions\TermsandConditionsService.cs" />
+    <Compile Include="Core\Services\Masters\UOM\IUoMService.cs" />
+    <Compile Include="Core\Services\Masters\UOM\UoMService.cs" />
+    <Compile Include="Core\Services\Masters\Vendor\IVendorService.cs" />
+    <Compile Include="Core\Services\Masters\Vendor\VendorService.cs" />
+    <Compile Include="Core\Services\Masters\Vessel\IVesselService.cs" />
+    <Compile Include="Core\Services\Masters\Vessel\VesselService.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Common\Document.cs" />
+    <Compile Include="Models\Login\Login.cs" />
+    <Compile Include="Core\DB\DBConnection.cs" />
+    <Compile Include="Models\Login\LoginUI.cs" />
+    <Compile Include="Models\Master\Agency.cs" />
+    <Compile Include="Models\Master\Client.cs" />
+    <Compile Include="Models\Master\ClientListFilter.cs" />
+    <Compile Include="Models\Master\JobType.cs" />
+    <Compile Include="Models\Master\TermsandConditions.cs" />
+    <Compile Include="Models\Master\UoM.cs" />
+    <Compile Include="Models\Master\User.cs" />
+    <Compile Include="Models\Master\Vendor.cs" />
+    <Compile Include="Models\Master\VendorFilter.cs" />
+    <Compile Include="Models\Master\Vessel.cs" />
+    <Compile Include="Models\Master\VoyageFilter.cs" />
+    <Compile Include="Models\Master\VesselFilter.cs" />
+    <Compile Include="Models\Master\VoyageFilter.cs" />
+    <Compile Include="Models\Pricing\PricingFilter.cs" />
+    <Compile Include="Models\PurchaseOrder\BookingPOList.cs" />
+    <Compile Include="Models\PurchaseOrder\PurchaseOrderFilter.cs" />
+    <Compile Include="Models\PurchaseOrder\PurchaseOrderModel.cs" />
+    <Compile Include="Models\StatusTabModal.cs" />
+    <Compile Include="Models\Tracking\Tracking.cs" />
+    <Compile Include="Models\Tracking\TrackingDetails.cs" />
+    <Compile Include="Models\Tracking\TrackingFilter.cs" />
+    <Compile Include="Models\Voyage\Voyage.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="Core\Repository\Tracking\TrackingRepository.cs.bak" />
+    <Content Include="Core\Repository\CRM\Pricing\IPricingRepository.cs.bak" />
+    <Content Include="js\Pricing\pricing.js.bak" />
+    <None Include="packages.config" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Agency\List.cshtml" />
+    <Content Include="Views\Agency\Details.cshtml" />
+    <Content Include="Views\Agency\AgencyClients.cshtml" />
+    <Content Include="Views\Agency\AgencyLogs.cshtml" />
+    <Content Include="Views\Agency\AgencyUsers.cshtml" />
+    <Content Include="Views\Agency\AgencyVessels.cshtml" />
+    <Content Include="Views\Master\Client.cshtml" />
+    <Content Include="Views\Master\ClientLogs.cshtml" />
+    <Content Include="Views\Master\Clients.cshtml" />
+    <Content Include="Views\Master\Client\_ClientAddress.cshtml" />
+    <Content Include="Views\Master\Client\_ClientContacts.cshtml" />
+    <Content Include="Views\Master\Client\_ClientHeaderMenu.cshtml" />
+    <Content Include="Views\Master\Client\_ClientInfoHeader.cshtml" />
+    <Content Include="Views\Master\CreateTermsAndConditions.cshtml" />
+    <Content Include="Views\Master\SmtpConfig.cshtml" />
+    <Content Include="Views\Master\TermsAndConditions.cshtml" />
+    <Content Include="Views\Master\UoM.cshtml" />
+    <Content Include="Views\Master\Users.cshtml" />
+    <Content Include="Views\Master\Vendor.cshtml" />
+    <Content Include="Views\Master\VendorLogs.cshtml" />
+    <Content Include="Views\Master\Vendors.cshtml" />
+    <Content Include="Views\Master\Vendor\_VendorContacts.cshtml" />
+    <Content Include="Views\Master\Vendor\_VendorHeaderMenu.cshtml" />
+    <Content Include="Views\Master\Vendor\_VendorInfoHeader.cshtml" />
+    <Content Include="Views\Master\Vessel.cshtml" />
+    <Content Include="Views\Master\Vessels.cshtml" />
+    <Content Include="Views\Master\Vessel\_VesselContacts.cshtml" />
+    <Content Include="Views\Master\Vessel\_VesselHeaderMenu.cshtml" />
+    <Content Include="Views\Master\Vessel\_VesselInfoHeader.cshtml" />
+    <Content Include="Views\Agency\_AgencyHeaderMenu.cshtml" />
+    <Content Include="Views\Agency\_AgencyInfoHeader.cshtml" />
+    <Content Include="Views\Shared\Masters\Agency\_AgencyBankAccounts.cshtml" />
+    <Content Include="Views\Shared\Masters\Agency\_AgencyBankInfo.cshtml" />
+    <Content Include="Views\Shared\Masters\Agency\_AgencyCustomAtrributes.cshtml" />
+    <Content Include="Views\Shared\Masters\Agency\_ModalBankAccount.cshtml" />
+    <Content Include="Views\Shared\Masters\Agency\_ModalCustomKeyValue.cshtml" />
+    <Content Include="Views\Shared\Masters\Client\_ClientBankAccounts.cshtml" />
+    <Content Include="Views\Shared\Masters\Client\_ClientCustomAtrributes.cshtml" />
+    <Content Include="Views\Shared\Masters\Client\_ModalAddress.cshtml" />
+    <Content Include="Views\Shared\Masters\Client\_ModalClientContact.cshtml" />
+    <Content Include="Views\Shared\Masters\Vendor\_ModalVendorContact.cshtml" />
+    <Content Include="Views\Shared\Masters\Vendor\_VendorBankAccounts.cshtml" />
+    <Content Include="Views\Shared\Masters\Vendor\_VendorCustomAtrributes.cshtml" />
+    <Content Include="Views\Shared\Masters\Vessel\_ExistingVesselList.cshtml" />
+    <Content Include="Views\Shared\Masters\Vessel\_ModalVesselContact.cshtml" />
+    <Content Include="Views\Shared\Masters\_MasterChangePassword.cshtml" />
+    <Content Include="Views\Shared\Masters\_MasterNotFound.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalAddSmtpConfig.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalAgency - Copy.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalAgency.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalClient.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalJobType.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalJobTypeDetails.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalLogin.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalUoM.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalVendor.cshtml" />
+    <Content Include="Views\Shared\Masters\_ModalVessel.cshtml" />
+    <Content Include="Views\Shared\Dropdowns\_BankDropdown.cshtml" />
+    <Content Include="Views\Shared\Dropdowns\_ClientDropdown.cshtml" />
+    <Content Include="Views\Shared\Dropdowns\_MultiVendorDropdown.cshtml" />
+    <Content Include="Views\Shared\Dropdowns\_PortDropdown.cshtml" />
+    <Content Include="Views\Shared\Dropdowns\_VendorDropdown.cshtml" />
+    <Content Include="Views\Shared\_ComingSoon.cshtml" />
+    <Content Include="Views\Shared\_EmptyTable.cshtml" />
+    <Content Include="Views\Shared\_GoBack.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_ModalDocumentUpload.cshtml" />
+    <Content Include="Views\Shared\_SideMenu.cshtml" />
+    <Content Include="Views\Shared\_ToolTip.cshtml" />
+    <Content Include="Views\Shared\_TopMenu.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\UoM\List.cshtml" />
+    <Content Include="Views\Shared\_MoreOptions.cshtml" />
+    <Content Include="Views\JobType\JobTypeDetails.cshtml" />
+    <Content Include="Views\JobType\_ModalJobType.cshtml" />
+    <Content Include="Views\JobType\_ModalJobTypeDetails.cshtml" />
+    <Content Include="Views\JobType\List.cshtml" />
+    <Content Include="Views\ContainerType\List.cshtml" />
+    <Content Include="Views\ContainerModel\List.cshtml" />
+    <Content Include="Views\Client\List.cshtml" />
+    <Content Include="Views\Vessel\List.cshtml" />
+    <Content Include="Views\Vendor\List.cshtml" />
+    <Content Include="Views\User\List.cshtml" />
+    <Content Include="Views\Client\Details.cshtml" />
+    <Content Include="Views\Client\Logs.cshtml" />
+    <Content Include="Views\Client\_ClientAddress.cshtml" />
+    <Content Include="Views\Client\_ClientContacts.cshtml" />
+    <Content Include="Views\Client\_ClientHeaderMenu.cshtml" />
+    <Content Include="Views\Client\_ClientInfoHeader.cshtml" />
+    <Content Include="Views\SmtpConfig\List.cshtml" />
+    <Content Include="Views\Agency\Clients.cshtml" />
+    <Content Include="Views\Agency\Logs.cshtml" />
+    <Content Include="Views\Agency\Users.cshtml" />
+    <Content Include="Views\Agency\Vessels.cshtml" />
+    <Content Include="Views\Vessel\Details.cshtml" />
+    <Content Include="Views\Container\List.cshtml" />
+    <Content Include="Views\Vendor\Details.cshtml" />
+    <Content Include="Views\ContainerModel\_TypeGroup.cshtml" />
+    <Content Include="Views\ContainerModel\_SizeGroup.cshtml" />
+    <Content Include="Views\ContainerModel\_Model.cshtml" />
+    <Content Include="Views\Vendor\Logs.cshtml" />
+    <Content Include="Views\Booking\FinalSummary.cshtml" />
+    <Content Include="Views\Booking\CustomerSelection.cshtml" />
+    <Content Include="Views\Location\List.cshtml" />
+    <Content Include="Views\Location\_ModalLocation.cshtml" />
+    <Content Include="Views\ContainerBooking\List.cshtml" />
+    <Content Include="Views\ContainerModel\_ModalContainerModel.cshtml" />
+    <Content Include="Views\ContainerModel\_ModalContainerType.cshtml" />
+    <Content Include="Views\Booking\_CargoStep.cshtml" />
+    <Content Include="Views\Booking\_CustomerStep.cshtml" />
+    <Content Include="Views\Booking\_LocationStep.cshtml" />
+    <Content Include="Views\Booking\_PreviewStep.cshtml" />
+    <Content Include="Views\ContainerModel\_ContainerModel.cshtml" />
+    <Content Include="Views\Voyage\Intermediateport.cshtml" />
+    <Content Include="Views\Voyage\List.cshtml" />
+    <Content Include="Views\Voyage\_ModalVoyage.cshtml" />
+    <Content Include="Views\Booking\LocationSelection.cshtml" />
+    <Content Include="Views\Booking\ContainerSelection.cshtml" />
+    <Content Include="Views\Booking\_Stepper.cshtml" />
+    <Content Include="Views\Booking\_CustomerInfo.cshtml" />
+    <Content Include="Views\Shared\_FormatWithCount.cshtml" />
+    <Content Include="Views\Booking\_SummaryFixed.cshtml" />
+    <Content Include="Views\Booking\_Shipper.cshtml" />
+    <Content Include="Views\Booking\_Consignee.cshtml" />
+    <Content Include="Views\Booking\_ModalContainerBooking.cshtml" />
+    <Content Include="Views\Booking\_ConsigneePIC.cshtml" />
+    <Content Include="Views\Booking\_ShipperPIC.cshtml" />
+    <Content Include="Views\Container\_ModalContainer.cshtml" />
+    <Content Include="Views\Reserve\ContainerAllocation.cshtml" />
+    <Content Include="Views\Voyage\_ModalArrived.cshtml" />
+    <Content Include="Views\Voyage\_ModalDepartured.cshtml" />
+    <Content Include="Views\Booking\List.cshtml" />
+    <Content Include="Views\Booking\QuotationList.cshtml" />
+    <Content Include="Views\Shared\_CustomizeColumn.cshtml" />
+    <Content Include="Views\Shared\_StatusTab.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\Base\" />
+    <Folder Include="Views\TableDisplay\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>52960</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44318/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

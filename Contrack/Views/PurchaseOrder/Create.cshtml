@@ -1,0 +1,195 @@
+﻿@using Contrack;
+@model Contrack.PurchaseOrderModel
+@{
+    ViewBag.Title = "Purchase Order";
+    ViewBag.MainManu = "Booking";
+    ViewBag.SubManu = "Quote";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ck-editor__editable {
+        min-height: 300px;
+    }
+</style>
+<link href="~/css/Booking/booking.css?v=1.0.2" rel="stylesheet" />
+<link href="~/css/Container/containerBooking.css?v=2.0.1" rel="stylesheet" />
+
+
+@using (Html.BeginForm("Create", "PurchaseOrder", FormMethod.Post, new { @id = "frmCreatePO" }))
+{
+    @Html.HiddenFor(m => m.ContainerPO.PO.poid.EncryptedValue)
+    @Html.HiddenFor(m => m.ContainerPO.PO.dpoid.EncryptedValue)
+    @Html.HiddenFor(m => m.ContainerPO.PO.dpouuid)
+    @Html.HiddenFor(m => m.ContainerPO.PO.isdirectpo)
+    @Html.HiddenFor(m => m.ContainerPO.PO.pouuid)
+    @Html.HiddenFor(m => m.ContainerPO.PO.pocode)
+    @Html.HiddenFor(m => m.ContainerPO.POExtended.booking.booking.bookinguuid)
+    @Html.HiddenFor(m => m.ContainerPO.POExtended.booking.booking.bookingid.EncryptedValue)
+    @Html.HiddenFor(m => m.ContainerPO.POExtended.booking.booking.bookingno)
+    bool bookinglinked = !string.IsNullOrEmpty(Model.ContainerPO.POExtended.booking.booking.bookinguuid);
+    if (bookinglinked)
+    {
+        @Html.Partial("_BookingHeader", Model.ContainerPO.POExtended.booking.booking.bookinguuid)
+    }
+
+    <div class="container-fluid nobottom">
+        <div class="booking-section @(bookinglinked?"":"notopheader")  full-width flex flex-col">
+            <div class="booking-info">
+                @*@Html.Partial("_Stepper", 3)*@
+                <div class="booking-max-width">
+                    <div class="booking-content">
+                        <div class="flex justify-between items-center pb-6">
+                            <div class="page-header-holder" style="padding-bottom:0">
+                                <span class="head flex items-center gap-1.5">
+                                    @Html.Partial("_GoBack")
+                                    Create Purchase Order
+                                </span>
+                                <span class="subhead">
+                                    Create a new purchase order with pricing and delivery details.
+                                </span>
+
+                            </div>
+                            @*<div class="flex gap-2">
+                                    <button class="btn btn-md text-md btn-outline only-outline btn-primary">Booking Summary</button>
+                                </div>*@
+                        </div>
+                        <div class="left-section page-header-holder">
+                            <div id="cargo_placeholder">
+
+                                <div class="w-full flex bottom-buffer1">
+                                    <main class="flex flex-col grow" id="content" role="content">
+                                        <div class="flex flex-col items-stretch grow gap-5 lg-gap-5">
+
+                                            @Html.Partial("_DirectPOHeader", Model)
+
+                                            @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.pouuid))
+                                            {
+                                                <div class="card">
+                                                    <div class="card-body p-5">
+                                                        <div class="flex flex-col items-stretch gap-5">
+                                                            <div class="flex flex-wrap items-center gap-5 justify-between">
+                                                                <div class="flex flex-col gap-1">
+                                                                    <div class="flex items-center gap-1.5">
+                                                                        <h2 class="text-2xl font-semibold text-gray-900"><span>@Model.ContainerPO.PO.vendor_name</span></h2>
+                                                                        <span class="pi-margin-dot badge badge-dot size-2 bg-gray-500"></span>
+                                                                        <h2 class="text-2xl font-semibold text-gray-900"><span class="text-primary">@Model.ContainerPO.PO.pocode</span></h2>
+                                                                        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.status_desc))
+                                                                        {
+                                                                            <span class="pi-margin-dot badge badge-dot size-2 bg-gray-500"></span>
+                                                                            @Html.Raw(Status.GetStatusValue(4, Model.ContainerPO.PO.status_desc))
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                                <div class="flex gap-2.5">
+                                                                    <button type="submit" class="btn btn-xs btn-sm btn-primary original btn-light" name="saveaction" value="Download"><i class="ki-filled ki-exit-down"></i> Download PO</button>
+                                                                    <button type="submit" class="btn btn-xs btn-sm btn-primary" name="saveaction" value="Save"><i class="ki-filled ki-save-2"></i> Save PO</button>
+                                                                </div>
+                                                            </div>
+                                                            @{
+                                                                string amount = Display.DisplayCurrency(Model.ContainerPO.PO.Details.Sum(x => (x.quantity * x.vendorprice) * (1 + x.tax / 100)));
+                                                            }
+                                                            <div class="flex flex-wrap gap-3">
+                                                                <div class="grid grid-cols-1 content-between gap-1.5 border border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24">
+                                                                    <span class="text-gray-900 text-primary text-md font-semibold leading-none ">@Model.ContainerPO.PO.vendorcurrency @amount</span>
+                                                                    <span class="text-gray-700 text-2sm">Total Amount</span>
+                                                                </div>
+                                                                <div class="grid grid-cols-1 content-between gap-1.5 border border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24">
+                                                                    <span class="text-gray-900 text-md font-medium leading-none ">@Display.DisplayClientDateTimeHumanFriendly(Model.ContainerPO.PO.createdat.Value)</span>
+                                                                    <span class="text-gray-700 text-2sm">Created Date</span>
+                                                                </div>
+                                                                <div class="grid grid-cols-1 content-between gap-1.5 border border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24">
+                                                                    <span class="text-gray-900 text-md font-semibold leading-none ">@Display.DisplayString(Model.ContainerPO.PO.createdby_username)</span>
+                                                                    <span class="text-gray-700 text-2sm">Created By</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="card" id="section_po_details">
+                                                    @Html.Partial("_PODetail", Model)
+                                                </div>
+
+                                                <div class="card">
+                                                    <div class="card-body px-5 flex flex-col gap-4">
+                                                        <div class="flex row gap-4">
+                                                            <div class="flex-2">
+                                                                <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                                    <label class="form-label">Vendor Address</label>
+                                                                    @Html.TextAreaFor(m => m.ContainerPO.PO.vendoraddress, new { @rows = "4", @class = "textarea", @placeholder = "Vendor Address" })
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex-2">
+                                                                <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                                    <label class="form-label">Invoice To</label>
+                                                                    @Html.TextAreaFor(m => m.ContainerPO.PO.billto, new { @rows = "4", @class = "textarea", @placeholder = "Billing Address" })
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex-2">
+                                                                <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                                    <label class="form-label">Delivery Address</label>
+                                                                    @Html.TextAreaFor(m => m.ContainerPO.PO.deliveryaddress, new { @rows = "4", @class = "textarea", @placeholder = "Delivery Address" })
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex row gap-4">
+                                                            <div class="w-full">
+                                                                <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                                    <label class="form-label">Terms &amp; Conditions</label>
+                                                                    <div style="width:100%;">
+                                                                        @Html.TextAreaFor(x => x.ContainerPO.PO.terms, new { @id = "editor2", @class = "textarea ckeditor-classic" })
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex row gap-4">
+                                                            <div class="w-full">
+                                                                <div class="flex flex-col items-baseline flex-wrap lg:flex-nowrap gap-2.5">
+                                                                    <label class="form-label">Invoice Instructions</label>
+                                                                    <div style="width:100%;">
+                                                                        @Html.TextAreaFor(x => x.ContainerPO.PO.invoiceinstruction, new { @id = "editor1", @class = "textarea ckeditor-classic" })
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </main>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="booking-summary">
+                            <div class="summary-content" id="summarycard">
+                                @Html.Partial("_SummaryFixed", new ContainerBooking() { booking = Model.booking })
+                            </div>
+                            <div class="summary-footer">
+                                <div class="flex flex-col justify-center gap-3">
+                                    <button type="button" class="btn btn-gray actionbutton">
+                                        Back to List
+                                    </button>
+                                    <button type="submit" class="btn btn-primary actionbutton">
+
+                                        Save Quotation
+                                    </button>
+                                </div>
+                            </div>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+<div id="modalsection"></div>
+
+@section PageScripts {
+    <script src="~/js/voyageselect2.js"></script>
+    <script src="~/assets/libs/ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script>
+    <script src="~/js/Purchase/purchaseintent.js?v=1.0.1"></script>
+    <script src="~/js/PO/po.js?v=1.0.4"></script>
+}

@@ -1,0 +1,270 @@
+﻿@using Contrack;
+@model Contrack.PurchaseOrderModel
+<!DOCTYPE html>
+<html class="h-full" data-theme="true" data-theme-mode="light" dir="ltr" lang="en">
+<head>
+    <title>
+        Purchase Order
+    </title>
+    <meta charset="utf-8" />
+    <meta content="follow, index" name="robots" />
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" />
+    <link href="~/assets/media/app/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="~/assets/media/app/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="~/assets/media/app/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" />
+    <link href="~/assets/media/app/favicon.ico" rel="shortcut icon" />
+    <link href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="~/assets/css/styles.css" rel="stylesheet" />
+    <link href="~/css/commonstyles.css" rel="stylesheet" />
+    <link href="~/css/site1.css?v=1.0.0" rel="stylesheet" />
+    <link href="~/css/Download/quote.css?v=1.0.4" rel="stylesheet" />
+</head>
+<body>
+    @{
+
+        var sellamount = Model.ContainerPO.PO.Details.Sum(
+                        y => (y.quantity * y.vendorprice + (y.quantity * y.vendorprice * y.tax / 100))
+                    );
+
+
+    }
+    <div class="invoice-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-inner">
+                <div class="header-left">
+                    <div class="logo">
+                        <img src="~/Content/img/cpg.jpeg" style="width:100px;" />
+                    </div>
+                </div>
+                <div class="header-right">
+                    <h2>Purchase Order</h2>
+                    <p class="text-primary font-semibold text-xl"># @Model.ContainerPO.PO.pocode</p>
+                    <p class="text-gray-600">@Model.ContainerPO.PO.createdat.Text</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Billing Information -->
+        <div class="billing-section">
+            <div class="billing-card">
+                <div class="card-header blue-header py-2">
+                    <h3>Vendor Information</h3>
+                </div>
+                <div class="card-content">
+                    <p class="company-name">@Model.ContainerPO.PO.vendor_name</p>
+                    <p>@Html.Raw(Model.ContainerPO.PO.vendoraddress.Replace("\n", "<br/>"))</p>
+                </div>
+            </div>
+            <div class="billing-card">
+                <div class="card-header blue-header">
+                    <h3>Delivery Address</h3>
+                </div>
+                <div class="card-content">
+                    <p>@Html.Raw(Display.DisplayString(Model.ContainerPO.PO.deliveryaddress).Replace("\n", "<br/>"))</p>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="billing-section full">
+            <div class="billing-card">
+                <div class="card-header blue-header">
+                    <h3>Invoice To</h3>
+                </div>
+                <div class="card-content">
+                    <p class="company-name">@Model.ContainerPO.PO.agencyname</p>
+                    <p>@Html.Raw(Model.ContainerPO.PO.billto.Replace("\n", "<br/>"))</p>
+                </div>
+            </div>
+
+        </div>
+        @{
+            var vessels = Model.ContainerPO.POExtended.booking.voyage.Vesselname;
+            var vesselList = vessels.Split(',');
+        }
+        <!-- Shipping & Timeline Details -->
+        <div class="shipping-card">
+            <div class="card-header blue-header py-2">
+                <h3>PO Details</h3>
+            </div>
+            <div class="card-content">
+                <div class="shipping-grid">
+                    <div class="shipping-column">
+                        <div class="shipping-item">
+                            <p class="label">Vessel Name:</p>
+                            <p class="value">@Display.DisplayString(vessels) </p>
+                        </div>
+                        @*<div class="shipping-item">
+                                <p class="label">Delivery Date:</p>
+                                <p class="value">December 20, 2025</p>
+                            </div>*@
+                    </div>
+                    <div class="shipping-column">
+                        <div class="shipping-item">
+                            <p class="label">Port:</p>
+                            <p class="value">-</p>
+                        </div>
+                        @*<div class="shipping-item">
+                                <p class="label">Shipping Method:</p>
+                                <p class="value">Express Delivery</p>
+                            </div>*@
+                    </div>
+                    <div class="shipping-column">
+                        <div class="shipping-item">
+                            <p class="label">Total Amount:</p>
+                            <p class="value">@Model.ContainerPO.PO.vendorcurrency @Display.DisplayCurrency(sellamount)</p>
+                        </div>
+                        @*<div class="shipping-item">
+                                <p class="label">Service Type:</p>
+                                <p class="value">Door to Door</p>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="line-items-card">
+            <div class="table-container">
+                <table class="table table-border purchaseintent" style="border:0;">
+                    <thead class="sectiongroup">
+                        <tr class="jobheader expanded">
+
+                            @*<th class="w-[30px] text-center">
+                                    S.No
+                                </th>*@
+                            <th class="text-start min-w-[150px] w-item !text-gray-700">
+                                Item Name
+                            </th>
+                            <th class="w-[100px] text-center !text-gray-700">
+                                Qty
+                            </th>
+                            <th class="w-[100px] text-end !text-gray-700">
+                                Unit Price
+                            </th>
+                            <th class="w-[125px] text-end !text-gray-700">
+                                Sub Total
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="sectiongroup accordion-content jobsection expanded">
+                        @for (int j = 0; j < Model.ContainerPO.PO.Details.Count; j++)
+                        {
+
+                            <tr>
+                                <td class="text-start">
+                                    <div class="flex flex-col gap-1">
+                                        <div class="text-base text-sm font-medium text-gray-800 mb-px">
+                                            @Html.Raw(Model.ContainerPO.PO.Details[j].itemname.Replace("\n", "<br/>"))
+                                        </div>
+
+                                        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.Details[j].article_impacode))
+                                        {
+                                            <div class="text-xs text-gray-600">
+                                                Article/IMPA Code : <span class="text-gray-600 px-1">@Model.ContainerPO.PO.Details[j].article_impacode</span>
+                                            </div>
+                                        }
+                                        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.Details[j].partno))
+                                        {
+                                            <div class="text-xs text-gray-600">
+                                                Part No : <span class="text-gray-600 px-1">@Model.ContainerPO.PO.Details[j].partno</span>
+                                            </div>
+                                        }
+                                        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.Details[j].make))
+                                        {
+                                            <div class="text-xs text-gray-600">
+                                                Make : <span class="text-gray-600 px-1">@Model.ContainerPO.PO.Details[j].make</span>
+                                            </div>
+                                        }
+                                        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.Details[j].model))
+                                        {
+                                            <div class="text-xs text-gray-600">
+                                                Model : <span class="text-gray-600 px-1">@Model.ContainerPO.PO.Details[j].model</span>
+                                            </div>
+                                        }
+                                        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.Details[j].remarks))
+                                        {
+                                            <div class="text-xs text-gray-600">
+                                                Comments :
+                                                <span class="text-gray-600 px-1">
+                                                    @Html.Raw(Model.ContainerPO.PO.Details[j].remarks.Replace("\n", "<br/>"))
+                                                </span>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </td>
+
+                                <td class="text-center">
+
+                                    <span class="flex flex-col">
+                                        <span class="text-sm font-medium ellipsis-full text-gray-900">
+                                            @Model.ContainerPO.PO.Details[j].quantity.ToString("0.##")
+                                        </span>
+                                        <span class="text-xs text-gray-700 font-normal">
+                                            @Model.ContainerPO.PO.Details[j].uom
+                                        </span>
+                                    </span>
+
+
+                                </td>
+                                @{
+                                    var subtotal = Model.ContainerPO.PO.Details[j].vendorprice * Model.ContainerPO.PO.Details[j].quantity;
+                                    var taxtotal = Model.ContainerPO.PO.Details[j].vendorprice * Model.ContainerPO.PO.Details[j].quantity * Model.ContainerPO.PO.Details[j].tax / 100;
+                                }
+                                <td class="text-end">
+                                    <span class="flex flex-col">
+                                        <span class="text-sm font-medium ellipsis-full text-gray-700">
+                                            @Display.DisplayCurrency(Model.ContainerPO.PO.Details[j].vendorprice + (Model.ContainerPO.PO.Details[j].vendorprice * Model.ContainerPO.PO.Details[j].tax / 100))
+                                        </span>
+
+                                    </span>
+
+                                </td>
+                                <td class="text-end">
+                                    <span class="selllabel nowrap text-sm text-gray-800 font-bold">
+                                        @Display.DisplayCurrency(subtotal + taxtotal)
+                                    </span>
+                                </td>
+
+                            </tr>
+                        }
+
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+        <!-- Total Summary -->
+        <div class="total-card">
+            <div class="total-section">
+
+                <div class="total-row final-total">
+                    <span class="final-label">Total:</span>
+                    <span class="final-value">@Model.ContainerPO.PO.vendorcurrency @Display.DisplayCurrency(sellamount)</span>
+                </div>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.terms))
+        {
+            <div class="termsbox">
+                <h3 class="text-upper">Terms and Conditions</h3>
+                <div class="terms-content">
+                    @Html.Raw(Model.ContainerPO.PO.terms)
+                </div>
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(Model.ContainerPO.PO.invoiceinstruction))
+        {
+            <div class="termsbox">
+                <h3>Invoicing Instructions</h3>
+                <div class="terms-content">
+                    @Html.Raw(Model.ContainerPO.PO.invoiceinstruction)
+                </div>
+            </div>
+        }
+    </div>
+</body>
+</html>

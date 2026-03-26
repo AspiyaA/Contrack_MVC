@@ -1,0 +1,79 @@
+﻿.invoice-section {
+    display: flex;
+    /*height: 800px;*/
+}
+
+    .invoice-section .invoice-info {
+        display: flex;
+        flex-direction: column;
+        /*width: calc(100% - 496px);*/
+        width: calc(100% - 410px);
+        gap: 24px;
+        position: relative;
+        margin-top: 55px;
+    }
+
+.full-width.invoice-section .invoice-info {
+    width: 100%;
+}
+
+.invoice-section.notopheader .invoice-info {
+    margin-top: 0;
+}
+
+.invoice-content {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.notopheader .invoice-content {
+    margin-top: 0;
+}
+
+.invoice-max-width {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.full-width .invoice-max-width {
+    max-width: 100%;
+}
+
+.page-header-holder {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 24px;
+    gap: 8px;
+}
+
+    .page-header-holder.hide {
+        display: none;
+    }
+
+    .page-header-holder .head {
+        color: #232323;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    .page-header-holder .subhead {
+        color: #232323;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+.left-section {
+    /*    flex: 1;
+    padding: 40px 50px;
+    overflow-y: auto;
+    background: #F8F8F8;*/
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40px;
+}

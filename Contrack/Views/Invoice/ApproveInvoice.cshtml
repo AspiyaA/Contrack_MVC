@@ -1,0 +1,247 @@
+﻿@using Contrack
+@model Invoice
+@{
+    ViewBag.Title = "Booking Invoice";
+    ViewBag.MainManu = "Booking";
+    ViewBag.SubManu = "Invoice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .ck-editor__editable {
+        min-height: 300px;
+    }
+
+    .bottom-buffer {
+        padding-bottom: 50px;
+    }
+
+    .input:not(input) input {
+        color: var(--tw-gray-800);
+    }
+</style>
+<link href="~/css/Booking/booking.css?v=1.0.2" rel="stylesheet" />
+<link href="~/css/Container/containerBooking.css?v=2.0.1" rel="stylesheet" />
+
+@Html.Partial("_BookingHeader", Model.Booking.bookinguuid)
+
+<div class="container-fluid nobottom">
+    <div class="booking-section full-width flex flex-col">
+        <div class="booking-info">
+            @*@Html.Partial("_Stepper", 3)*@
+            <div class="booking-max-width">
+                <div class="booking-content">
+                    <div class="flex justify-between items-center pb-6">
+                        <div class="page-header-holder" style="padding-bottom:0">
+                            <span class="head">Approve Invoice</span>
+                            <span class="subhead">
+                                Review and approve submitted invoice.
+                            </span>
+
+                        </div>
+
+                    </div>
+                    <div class="left-section page-header-holder">
+                        <div id="cargo_placeholder">
+                            @Html.Partial("_Comment", Model.comments)
+                            @Html.Partial("_ModalConversations", Model.comments)
+                            <div class="w-full flex flex-col bottom-buffer">
+                                <main class="flex flex-col grow" id="content">
+                                    @Html.Partial("_BookingInfo", Model.Booking)
+                                    @Html.HiddenFor(m => m.Invoicemodel.InvoiceID.EncryptedValue)
+                                    @Html.HiddenFor(m => m.Invoicemodel.InvoiceUUID, new { id = "hdn_invoiceuuid" })
+                                    @Html.HiddenFor(m => m.Booking.bookinguuid)
+                                    @Html.HiddenFor(m => m.Invoicemodel.InvoiceNo)
+                                    <div class="card mt-4 cardoverride overflow-hidden min-w-full">
+                                        <div class="card-header grey-small-header px-5 flex" id="basic_settings">
+                                            <h3 class="card-title text-md flex gap-3 align-items-center">
+                                                Invoice Details
+                                            </h3>
+                                        </div>
+                                        <div class="card-body px-5 flex flex-col gap-4">
+                                            @*bg-border-greenshadow*@
+                                            <div class=" grid lg:grid-cols-5 gap-4">
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Invoice No
+                                                        </span>
+                                                        <span data-tooltip='#tooltip_AgencyName' class="ellipsis-full text-sm font-medium text-primary hover:text-primary-actives">
+                                                            @Model.Invoicemodel.InvoiceNo
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Invoice Date
+                                                        </span>
+                                                        <span class="text-md font-medium text-gray-900 hover:text-primary-actives">
+                                                            @Model.Invoicemodel.InvoiceDate.Text
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Due Date
+                                                        </span>
+                                                        <span class="text-md font-medium text-gray-900 hover:text-primary-actives">
+                                                            @Model.Invoicemodel.DueDate.Text
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Currency
+                                                        </span>
+                                                        <span class="ellipsis-full text-md font-medium text-gray-900 hover:text-primary-actives">
+                                                            @Model.Invoicemodel.Currency
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Status
+                                                        </span>
+                                                        <span>
+                                                            <span data-tooltip='#tooltip_Status'>
+                                                                <span>
+                                                                    @Html.Raw(Model.Invoicemodel.Status.SubText)
+                                                                </span>
+                                                            </span>
+
+                                                            @Html.Partial("_ToolTip", new Tooltip() { ID = "tooltip_Status", Message = Model.Invoicemodel.Status.SubText })
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Bill To
+                                                        </span>
+                                                        <span data-tooltip='#tooltip_Requester' class="ellipsis-full text-md font-medium text-gray-900 hover:text-primary-actives">
+                                                            @Model.Invoicemodel.BillTo
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="w-full">
+                                                    <div class="flex flex-col gap-0.5">
+                                                        <span class="text-xs font-normal text-gray-700">
+                                                            Remarks
+                                                        </span>
+                                                        <span data-tooltip='#tooltip_Requester' class="ellipsis-full text-md font-medium text-gray-900 hover:text-primary-actives">
+                                                            @Display.DisplayString(Model.Invoicemodel.Remarks)
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card cardoverride mt-4">                               
+                                        <div class="card-header grey-small-header px-5 flex" id="basic_settings">
+                                            <h3 class="card-title text-md flex gap-3 align-items-center">
+                                                Invoice Line Items
+                                            </h3>
+                                        </div>
+
+                                        <div id="invoiceLineItemsTable">
+                                            @Html.Partial("_InvoiceDetail", Model)
+                                        </div>
+
+                                    </div>                                
+                                </main>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="position:relative;">
+    <div class="floating-action">
+        @{
+            var invoiceamount = Model.Invoicemodel.InvoiceDetails.Sum(x => x.Qty * x.InvoiceAmount);
+            var taxamount = Model.Invoicemodel.InvoiceDetails.Sum(x => (x.Qty * x.InvoiceAmount * x.Tax / 100));
+
+        }
+        <div class="card1">
+            <div class="card-body flex flex-row justify-between items-center py-2 lg:gap-2 gap-1">
+                <div class="flex items-center justify-end gap-2.5">
+                    <div class="grid grid-cols-1 text-center1 content-between gap-1.5 border1 border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24 max-w-auto">
+                        <div class="flex flex-col gap-2">
+                            <span class="text-xs font-normal text-gray-700">
+                                Sub Total Amount
+                            </span>
+                            <div class="text-2xl text-gray-900 font-semibold leading-none">
+                                <span class="text-xl">@Model.Invoicemodel.Currency</span> @Display.DisplayCurrency(invoiceamount)
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="text-2xl">+</div>
+                    <div class="grid grid-cols-1 text-center1 content-between gap-1.5 border1 border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24 max-w-auto">
+                        <div class="flex flex-col gap-2">
+                            <span class="text-xs font-normal text-gray-700">
+                                Tax Charges
+                            </span>
+                            <div class="text-2xl text-gray-900 font-semibold leading-none">
+                                <span class="text-xl">@Model.Invoicemodel.Currency</span> @Display.DisplayCurrency(taxamount)
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="text-2xl">=</div>
+                    <div class="grid grid-cols-1  text-center1 content-between gap-1.5 border1 border-dashed border-gray-400 shrink-0 rounded-md px-3.5 py-2 min-w-24 max-w-auto">
+                        <div class="flex flex-col gap-2">
+                            <span class="text-xs font-normal text-gray-700">
+                                Total Amount
+                            </span>
+                            <div class="text-2xl text-primary font-semibold leading-none flex justify-between gap-3">
+                                <span>
+                                    <span class="text-xl">@Model.Invoicemodel.Currency</span> @Display.DisplayCurrency(invoiceamount + taxamount)
+                                </span>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                @if (Model.Invoicemodel.Status.Value == InvoiceStatus.Awaiting_HOD_approval && Common.RoleID == UserRols.Approver_HOD)
+                {
+                    <div class="flex justify-end gap-2.5">
+                        <button class="btn btn-md btn-outline btn-danger" type="button" onclick="OpenApproveReject('@Model.Invoicemodel.InvoiceUUID',2, @ApprovalModule.Invoice);">
+                            <i class="ki-filled ki-cross-square"></i>
+                            Reject
+                        </button>
+                        <button class="btn btn-md btn-primary" type="button" onclick="OpenApproveReject('@Model.Invoicemodel.InvoiceUUID',1, @ApprovalModule.Invoice);">
+                            <i class="ki-filled ki-check-circle"></i>
+                            Approve
+                        </button>
+                    </div>
+                }
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div id="modalsection"></div>
+
+@section PageScripts {
+    <script src="~/js/Invoice/invoice.js"></script>
+}
